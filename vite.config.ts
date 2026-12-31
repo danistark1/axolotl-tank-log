@@ -171,6 +171,9 @@ function vitePluginPublicPlatformConfig(): Plugin {
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
+  // GitHub Pages serves this project repo under /axolotl-tank-log/.
+  // Local/Manus preview builds keep base "/" unless GITHUB_PAGES_BASE is set.
+  base: process.env.GITHUB_PAGES_BASE || "/",
   plugins,
   resolve: {
     alias: {
