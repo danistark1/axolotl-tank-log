@@ -20,6 +20,11 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      {/* GitHub Pages serves this repo under /axolotl-tank-log/ — without
+          these routes the app falls through to NotFound (which redirects
+          to /404) even though index.html loaded fine. */}
+      <Route path={"/axolotl-tank-log"} component={Home} />
+      <Route path={"/axolotl-tank-log/"} component={Home} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
